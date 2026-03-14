@@ -1,0 +1,108 @@
+.leads-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+  padding-bottom: 80px;
+}
+
+.leads-header {
+  background: white;
+  padding: 50px 16px 16px;
+}
+
+.leads-header h1 {
+  font-size: 20px;
+  color: #1E293B;
+}
+
+.leads-tabs {
+  display: flex;
+  background: white;
+  padding: 0 16px 16px;
+  gap: 8px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #F1F5F9;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #64748B;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #2563EB;
+  color: white;
+}
+
+.leads-list {
+  padding: 16px;
+}
+
+.lead-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #E2E8F0;
+}
+
+.lead-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.lead-header h3 {
+  font-size: 15px;
+  color: #1E293B;
+}
+
+.stage-badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lead-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 13px;
+  color: #64748B;
+}
+
+.lead-info span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lead-amount {
+  font-size: 16px;
+  font-weight: bold;
+  color: #EF4444;
+}
+
+.add-lead-btn {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  background: #2563EB;
+  color: white;
+  border: none;
+  padding: 16px 24px;
+  border-radius: 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+}

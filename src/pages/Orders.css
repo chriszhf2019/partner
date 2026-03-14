@@ -1,0 +1,105 @@
+.orders-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+}
+
+.orders-header {
+  background: white;
+  padding: 50px 16px 16px;
+}
+
+.orders-header h1 {
+  font-size: 20px;
+  color: #1E293B;
+}
+
+.orders-tabs {
+  display: flex;
+  background: white;
+  padding: 0 16px 16px;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.orders-tabs .tab {
+  padding: 10px 16px;
+  border: none;
+  background: #F1F5F9;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #64748B;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.orders-tabs .tab.active {
+  background: #2563EB;
+  color: white;
+}
+
+.orders-list {
+  padding: 16px;
+}
+
+.order-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  border: 1px solid #E2E8F0;
+  cursor: pointer;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.order-id {
+  font-size: 13px;
+  color: #64748B;
+}
+
+.order-status {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.order-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.order-icon {
+  width: 48px;
+  height: 48px;
+  background: #EFF6FF;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563EB;
+}
+
+.order-info {
+  flex: 1;
+}
+
+.order-info h3 {
+  font-size: 14px;
+  color: #1E293B;
+  margin-bottom: 4px;
+}
+
+.order-info p {
+  font-size: 12px;
+  color: #94A3B8;
+}
+
+.order-amount {
+  font-size: 18px;
+  font-weight: bold;
+  color: #EF4444;
+}

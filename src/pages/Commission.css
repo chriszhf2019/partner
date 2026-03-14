@@ -1,0 +1,170 @@
+.commission-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+  padding-bottom: 80px;
+}
+
+.commission-header {
+  background: white;
+  padding: 50px 16px 16px;
+}
+
+.commission-header h1 {
+  font-size: 20px;
+  color: #1E293B;
+}
+
+.commission-overview {
+  background: linear-gradient(135deg, #2563EB, #3B82F6);
+  margin: 16px;
+  padding: 24px;
+  border-radius: 16px;
+  color: white;
+  text-align: center;
+}
+
+.overview-icon {
+  background: rgba(255,255,255,0.2);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.overview-label {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.overview-value {
+  font-size: 32px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.overview-stats {
+  display: flex;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  padding-top: 16px;
+}
+
+.overview-stats div {
+  flex: 1;
+  text-align: center;
+}
+
+.overview-stats span {
+  display: block;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.overview-stats strong {
+  font-size: 18px;
+  display: block;
+  margin-top: 4px;
+}
+
+.commission-section {
+  margin: 16px;
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #E2E8F0;
+}
+
+.commission-section h3 {
+  font-size: 16px;
+  color: #1E293B;
+  margin-bottom: 14px;
+}
+
+.policy-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.policy-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 14px;
+}
+
+.policy-item:last-child {
+  border-bottom: none;
+}
+
+.policy-item strong {
+  font-size: 18px;
+}
+
+.policy-item.highlight {
+  background: #FEF3C7;
+  margin: 0 -16px;
+  padding: 12px 16px;
+}
+
+.policy-item.highlight strong {
+  color: #EF4444;
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #E2E8F0;
+}
+
+.record-item:last-child {
+  border-bottom: none;
+}
+
+.record-item > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.record-item strong {
+  font-size: 14px;
+  color: #1E293B;
+}
+
+.record-item > div span {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1E293B;
+  margin-top: 4px;
+}
+
+.record-status {
+  font-size: 12px;
+  color: #10B981;
+}
+
+.record-status.pending {
+  color: #F59E0B;
+}
+
+.withdraw-btn {
+  margin: 16px;
+  padding: 16px;
+  background: #2563EB;
+  color: white;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}

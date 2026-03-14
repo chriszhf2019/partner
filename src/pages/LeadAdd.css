@@ -1,0 +1,79 @@
+.lead-add-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+}
+
+.lead-add-header {
+  background: white;
+  padding: 50px 16px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.lead-add-header h1 {
+  font-size: 18px;
+}
+
+.lead-add: 16px-form {
+  padding;
+}
+
+.notice {
+  background: #EFF6FF;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  gap: 10px;
+  color: #2563EB;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.form-section {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #E2E8F0;
+}
+
+.form-section h3 {
+  font-size: 15px;
+  color: #1E293B;
+  margin-bottom: 14px;
+}
+
+.form-section input,
+.form-section select,
+.form-section textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 12px;
+  outline: none;
+}
+
+.form-section input:focus,
+.form-section select:focus,
+.form-section textarea:focus {
+  border-color: #2563EB;
+}
+
+.form-section textarea {
+  resize: none;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 16px;
+  background: #2563EB;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}

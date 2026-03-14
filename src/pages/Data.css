@@ -1,0 +1,165 @@
+.data-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+}
+
+.data-header {
+  background: white;
+  padding: 50px 16px 16px;
+}
+
+.data-header h1 {
+  font-size: 20px;
+  color: #1E293B;
+}
+
+.data-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  background: white;
+}
+
+.data-tabs .tab {
+  padding: 8px 20px;
+  border: 1px solid #E2E8F0;
+  border-radius: 20px;
+  background: white;
+  font-size: 14px;
+  color: #64748B;
+  cursor: pointer;
+}
+
+.data-tabs .tab.active {
+  background: #2563EB;
+  color: white;
+  border-color: #2563EB;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.metric-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #E2E8F0;
+}
+
+.metric-icon {
+  width: 40px;
+  height: 40px;
+  background: #EFF6FF;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563EB;
+  margin-bottom: 12px;
+}
+
+.metric-info span {
+  font-size: 13px;
+  color: #64748B;
+}
+
+.metric-info strong {
+  display: block;
+  font-size: 20px;
+  color: #1E293B;
+  margin: 4px 0;
+}
+
+.metric-change {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.metric-change.positive {
+  color: #10B981;
+}
+
+.metric-change.negative {
+  color: #EF4444;
+}
+
+.data-section {
+  margin: 16px;
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #E2E8F0;
+}
+
+.data-section h3 {
+  font-size: 15px;
+  color: #1E293B;
+  margin-bottom: 14px;
+}
+
+.chart-container {
+  height: 200px;
+}
+
+.rank-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  background: #F8FAFC;
+}
+
+.rank-item.highlight {
+  background: #EFF6FF;
+  border: 1px solid #2563EB;
+}
+
+.rank-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #64748B;
+}
+
+.rank-item.highlight .rank-num {
+  background: #2563EB;
+  color: white;
+}
+
+.rank-info {
+  flex: 1;
+}
+
+.rank-info strong {
+  display: block;
+  font-size: 14px;
+  color: #1E293B;
+}
+
+.rank-info span {
+  font-size: 12px;
+  color: #94A3B8;
+}
+
+.rank-item.highlight .rank-info strong {
+  color: #2563EB;
+}
+
+.rank-value {
+  font-size: 16px;
+  font-weight: bold;
+  color: #1E293B;
+}

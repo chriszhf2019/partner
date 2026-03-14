@@ -1,0 +1,147 @@
+.training-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+}
+
+.training-header {
+  background: white;
+  padding: 50px 16px 16px;
+}
+
+.training-header h1 {
+  font-size: 20px;
+  color: #1E293B;
+}
+
+.training-progress {
+  margin: 16px;
+  padding: 16px;
+  background: linear-gradient(135deg, #F59E0B, #FBBF24);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: white;
+}
+
+.progress-info {
+  flex: 1;
+}
+
+.progress-info span {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.progress-info strong {
+  display: block;
+  font-size: 18px;
+  margin-top: 4px;
+}
+
+.training-section {
+  margin: 16px;
+}
+
+.training-section h3 {
+  font-size: 16px;
+  color: #1E293B;
+  margin-bottom: 14px;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.category-item {
+  padding: 16px 12px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.category-item div {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.category-item span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.category-item small {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.courses-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.course-thumb {
+  width: 80px;
+  height: 80px;
+  background: #EFF6FF;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2563EB;
+  position: relative;
+}
+
+.vip-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: #F59E0B;
+  color: white;
+  font-size: 9px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.course-info {
+  flex: 1;
+}
+
+.course-info h4 {
+  font-size: 14px;
+  color: #1E293B;
+  margin-bottom: 4px;
+}
+
+.course-info p {
+  font-size: 12px;
+  color: #64748B;
+  margin-bottom: 8px;
+}
+
+.course-meta {
+  display: flex;
+  gap: 12px;
+  font-size: 11px;
+  color: #94A3B8;
+}
+
+.course-meta span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

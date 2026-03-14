@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>渠道伙伴 - B2B营销渠道管理平台</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #F8FAFC; color: #1E293B; }
+    
+    :root { --primary: #2563EB; --primary-light: #3B82F6; --success: #10B981; --warning: #F59E0B; --error: #EF4444; --bg: #F8FAFC; --surface: #FFF; --border: #E2E8F0; --text: #1E293B; --text2: #64748B; --text3: #94A3B8; }
+    
+    /* Layout */
+    .page { display: none; min-height: 100vh; padding-bottom: 70px; }
+    .page.active { display: block; }
+    
+    /* Login */
+    .login-page { background: linear-gradient(135deg, var(--primary), var(--primary-light)); min-height: 100vh; padding: 60px 24px; }
+    .login-header { text-align: center; margin-bottom: 40px; }
+    .logo { width: 80px; height: 80px; background: rgba(255,255,255,0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 36px; }
+    .login-header h1 { color: white; font-size: 28px; margin-bottom: 8px; }
+    .login-header p { color: rgba(255,255,255,0.8); font-size: 14px; }
+    .login-form { background: white; border-radius: 16px; padding: 32px 24px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+    .form-input { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 15px; outline: none; }
+    .form-input:focus { border-color: var(--primary); }
+    .login-btn { width: 100%; padding: 16px; background: var(--primary); color: white; border: none; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; }
+    .register-link { text-align: center; margin-top: 20px; color: var(--text2); }
+    .register-link a { color: var(--primary); font-weight: 600; text-decoration: none; }
+    
+    /* Header */
+    .header { background: linear-gradient(135deg, var(--primary), var(--primary-light)); padding: 50px 16px 20px; color: white; }
+    .header-flex { display: flex; justify-content: space-between; align-items: center; }
+    .user-info { display: flex; align-items: center; gap: 12px; }
+    .avatar { width: 48px; height: 48px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: bold; }
+    .user-detail h2 { font-size: 18px; margin-bottom: 4px; }
+    .user-detail p { font-size: 13px; opacity: 0.8; }
+    
+    /* Cards */
+    .card { background: white; border-radius: 12px; padding: 16px; margin: 16px; border: 1px solid var(--border); }
+    .card-title { font-size: 17px; font-weight: 600; margin-bottom: 14px; }
+    
+    /* Performance */
+    .perf-card { background: rgba(255,255,255,0.15); margin: 16px; padding: 20px; border-radius: 12px; display: flex; }
+    .perf-item { flex: 1; text-align: center; }
+    .perf-label { display: block; color: rgba(255,255,255,0.8); font-size: 13px; margin-bottom: 6px; }
+    .perf-value { color: white; font-size: 22px; font-weight: bold; }
+    .perf-divider { width: 1px; background: rgba(255,255,255,0.3); }
+    
+    /* Stats */
+    .stats-grid { display: flex; gap: 12px; padding: 0 16px; margin-bottom: 16px; }
+    .stat-card { flex: 1; background: white; border-radius: 12px; padding: 16px; text-align: center; border: 1px solid var(--border); }
+    .stat-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; }
+    .stat-label { font-size: 12px; color: var(--text2); margin-bottom: 6px; }
+    .stat-value { font-size: 20px; font-weight: bold; }
+    .stat-value span { font-size: 12px; color: var(--text2); margin-left: 2px; }
+    
+    /* Actions */
+    .actions-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0 16px; }
+    .action-item { padding: 18px 10px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; font-weight: 500; }
+    
+    /* Chart */
+    .chart-bars { display: flex; justify-content: space-around; align-items: flex-end; height: 120px; padding: 20px; }
+    .chart-bar-wrapper { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .chart-bar { width: 32px; border-radius: 6px; }
+    .chart-label { font-size: 12px; color: var(--text3); }
+    .chart-label.active { color: var(--primary); font-weight: 600; }
+    
+    /* Announcements */
+    .announcement-item { display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .announcement-item:last-child { border-bottom: none; }
+    .announcement-dot { width: 8px; height: 8px; background: var(--primary); border-radius: 50%; margin-right: 12px; }
+    .announcement-title { flex: 1; font-size: 14px; }
+    .announcement-time { font-size: 12px; color: var(--text3); }
+    
+    /* Bottom Nav */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; height: 65px; background: white; display: flex; justify-content: space-around; align-items: center; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 100; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; padding: 8px 16px; color: var(--text3); text-decoration: none; font-size: 12px; gap: 4px; }
+    .nav-item.active { color: var(--primary); }
+    .nav-item svg { width: 22px; height: 22px; }
+    
+    /* Products */
+    .page-header { background: white; padding: 50px 16px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    .page-header h1 { font-size: 20px; }
+    .categories { display: flex; gap: 8px; padding: 12px 16px; background: white; overflow-x: auto; }
+    .cat-btn { padding: 8px 16px; border: 1px solid var(--border); border-radius: 20px; background: white; font-size: 14px; color: var(--text2); white-space: nowrap; cursor: pointer; }
+    .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .products-list { padding: 16px; }
+    .product-card { background: white; border-radius: 12px; padding: 16px; margin-bottom: 12px; display: flex; gap: 14px; border: 1px solid var(--border); cursor: pointer; }
+    .product-icon { width: 72px; height: 72px; background: #EFF6FF; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .product-info { flex: 1; }
+    .product-tags { display: flex; gap: 6px; margin-bottom: 6px; }
+    .tag { padding: 2px 8px; font-size: 11px; border-radius: 4px; background: #EFF6FF; color: var(--primary); }
+    .tag.hot { background: #FEF2F2; color: var(--error); }
+    .product-info h3 { font-size: 15px; margin-bottom: 4px; }
+    .product-price { font-size: 16px; font-weight: bold; color: var(--error); }
+    
+    /* Detail */
+    .detail-banner { height: 180px; background: linear-gradient(135deg, var(--primary), #1D4ED8); display: flex; align-items: center; justify-content: center; font-size: 60px; }
+    .detail-body { padding: 20px; }
+    .detail-body h2 { font-size: 20px; margin-bottom: 8px; }
+    .detail-price { font-size: 24px; font-weight: bold; color: var(--error); margin-bottom: 20px; }
+    .features-section, .specs-section { background: white; border-radius: 12px; padding: 16px; margin-bottom: 16px; border: 1px solid var(--border); }
+    .features-section h3, .specs-section h3 { font-size: 16px; margin-bottom: 14px; }
+    .feature-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; color: var(--text2); font-size: 14px; }
+    .check { color: var(--success); font-weight: bold; }
+    .spec-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .spec-row span:first-child { color: var(--text2); }
+    .spec-row span:last-child { font-weight: 500; }
+    .detail-footer { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 12px 16px; display: flex; gap: 12px; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); }
+    .chat-btn, .order-btn { flex: 1; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .chat-btn { background: white; border: 1px solid var(--border); color: var(--text2); }
+    .order-btn { background: var(--primary); border: none; color: white; }
+    
+    /* Leads */
+    .leads-tabs { display: flex; background: white; padding: 0 16px 16px; gap: 8px; }
+    .leads-tabs .tab { flex: 1; padding: 10px; border: none; background: #F1F5F9; border-radius: 8px; font-size: 14px; color: var(--text2); cursor: pointer; }
+    .leads-tabs .tab.active { background: var(--primary); color: white; }
+    .lead-card { background: white; border-radius: 12px; padding: 16px; margin: 0 16px 12px; border: 1px solid var(--border); }
+    .lead-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .lead-header h3 { font-size: 15px; }
+    .stage-badge { padding: 4px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .lead-info { display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px; color: var(--text2); }
+    .lead-amount { font-size: 16px; font-weight: bold; color: var(--error); }
+    .add-lead-btn { position: fixed; bottom: 80px; right: 20px; background: var(--primary); color: white; border: none; padding: 16px 24px; border-radius: 28px; font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 15px rgba(37,99,235,0.4); }
+    
+    /* Orders */
+    .orders-tabs { display: flex; background: white; padding: 0 16px 16px; gap: 8px; overflow-x: auto; }
+    .orders-tabs .tab { padding: 10px 16px; border: none; background: #F1F5F9; border-radius: 8px; font-size: 14px; color: var(--text2); cursor: pointer; white-space: nowrap; }
+    .orders-tabs .tab.active { background: var(--primary); color: white; }
+    .order-card { background: white; border-radius: 12px; padding: 16px; margin: 0 16px 12px; border: 1px solid var(--border); cursor: pointer; }
+    .order-header { display: flex; justify-content: space-between; margin-bottom: 12px; }
+    .order-id { font-size: 13px; color: var(--text2); }
+    .order-status { font-size: 13px; font-weight: 600; }
+    .order-body { display: flex; align-items: center; gap: 12px; }
+    .order-icon { width: 48px; height: 48px; background: #EFF6FF; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+    .order-info { flex: 1; }
+    .order-info h3 { font-size: 14px; margin-bottom: 4px; }
+    .order-info p { font-size: 12px; color: var(--text3); }
+    .order-amount { font-size: 18px; font-weight: bold; color: var(--error); }
+    
+    /* Profile */
+    .profile-header { background: linear-gradient(135deg, var(--primary), var(--primary-light)); padding: 50px 20px 24px; color: white; }
+    .profile-avatar { width: 72px; height: 72px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: bold; margin: 0 auto 12px; }
+    .profile-header h2 { text-align: center; font-size: 22px; margin-bottom: 8px; }
+    .profile-badge { display: block; text-align: center; background: rgba(255,255,255,0.2); padding: 4px 16px; border-radius: 12px; font-size: 12px; width: fit-content; margin: 0 auto 20px; }
+    .profile-info { background: rgba(255,255,255,0.15); border-radius: 12px; padding: 16px; display: flex; justify-content: space-around; }
+    .profile-info div { text-align: center; }
+    .profile-info span { display: block; font-size: 11px; opacity: 0.8; }
+    .profile-info strong { display: block; font-size: 14px; margin-top: 4px; }
+    .quick-links { display: flex; background: white; border-radius: 12px; padding: 16px; border: 1px solid var(--border); }
+    .quick-link { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; cursor: pointer; }
+    .quick-link span { font-size: 12px; color: var(--text2); }
+    .menu-list { background: white; border-radius: 12px; border: 1px solid var(--border); overflow: hidden; margin: 16px; }
+    .menu-item { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid #F1F5F9; cursor: pointer; }
+    .menu-item:last-child { border-bottom: none; }
+    .menu-icon { width: 36px; height: 36px; background: #EFF6FF; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .menu-info { flex: 1; }
+    .menu-info strong { display: block; font-size: 14px; }
+    .menu-info span { font-size: 12px; color: var(--text3); }
+    .logout-btn { margin: 16px; padding: 14px; background: white; border: 1px solid var(--error); border-radius: 12px; color: var(--error); font-size: 15px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    
+    /* Back button */
+    .back-btn { cursor: pointer; }
+  </style>
+</head>
+<body>
+  <!-- SVG Icons -->
+  <svg style="display:none">
+    <symbol id="icon-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></symbol>
+    <symbol id="icon-package" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16.5 9.4l-9-5.19M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></symbol>
+    <symbol id="icon-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></symbol>
+    <symbol id="icon-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></symbol>
+    <symbol id="icon-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></symbol>
+  </svg>
+
+  <!-- Login Page -->
+  <div id="page-login" class="page login-page active">
+    <div class="login-header">
+      <div class="logo">🏢</div>
+      <h1>渠道伙伴</h1>
+      <p>连接合作伙伴，共创商业价值</p>
+    </div>
+    <div class="login-form">
+      <div class="form-group">
+        <label>手机号</label>
+        <input type="tel" class="form-input" placeholder="请输入手机号" id="login-phone">
+      </div>
+      <div class="form-group">
+        <label>密码</label>
+        <input type="password" class="form-input" placeholder="请输入密码" id="login-password">
+      </div>
+      <button class="login-btn" onclick="navigate('home')">登录</button>
+      <div class="register-link">还没有账号？<a href="#" onclick="navigate('register')">立即注册</a></div>
+    </div>
+  </div>
+
+  <!-- Home Page -->
+  <div id="page-home" class="page">
+    <div class="header">
+      <div class="header-flex">
+        <div class="user-info">
+          <div class="avatar">渠</div>
+          <div class="user-detail">
+            <h2>欢迎回来，<span id="user-name">渠道商</span></h2>
+            <p><span id="user-level">普通渠道商</span> · <span id="user-company">--</span></p>
+          </div>
+        </div>
+        <svg width="24" height="24"><use href="#icon-bell"/></svg>
+      </div>
+    </div>
+    <div class="perf-card">
+      <div class="perf-item">
+        <span class="perf-label">本月业绩</span>
+        <span class="perf-value" id="total-amount">¥ 0</span>
+      </div>
+      <div class="perf-divider"></div>
+      <div class="perf-item">
+        <span class="perf-label">目标完成</span>
+        <span class="perf-value">78.5%</span>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#EFF6FF;color:var(--primary)"><svg width="22" height="22"><use href="#icon-trend"/></svg></div>
+        <div class="stat-label">订单数量</div>
+        <div class="stat-value" id="order-count">0<span>单</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#ECFDF5;color:var(--success)"><svg width="22" height="22"><use href="#icon-file"/></svg></div>
+        <div class="stat-label">待结算佣金</div>
+        <div class="stat-value" id="pending-comm">¥0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" style="background:#FEF3C7;color:var(--warning)"><svg width="22" height="22"><use href="#icon-wallet"/></svg></div>
+        <div class="stat-label">已结佣金</div>
+        <div class="stat-value" id="paid-comm">¥0</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">快捷操作</div>
+      <div class="actions-grid">
+        <div class="action-item" style="background:#EFF6FF" onclick="navigate('lead-add')">
+          <svg width="26" height="26" style="color:var(--primary)"><use href="#icon-plus"/></svg>
+          <span style="color:var(--primary)">报备商机</span>
+        </div>
+        <div class="action-item" style="background:#ECFDF5" onclick="navigate('products')">
+          <svg width="26" height="26" style="color:var(--success)"><use href="#icon-package"/></svg>
+          <span style="color:var(--success)">我要下单</span>
+        </div>
+        <div class="action-item" style="background:#FEF3C7" onclick="navigate('training')">
+          <svg width="26" height="26" style="color:var(--warning)"><use href="#icon-school"/></svg>
+          <span style="color:var(--warning)">培训学习</span>
+        </div>
+        <div class="action-item" style="background:#F3E8FF" onclick="navigate('data')">
+          <svg width="26" height="26" style="color:#8B5CF6"><use href="#icon-chart"/></svg>
+          <span style="color:#8B5CF6">数据查看</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">业绩趋势</div>
+      <div class="chart-bars">
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:48px;background:#E2E8F0"></div><span class="chart-label">1月</span></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:72px;background:#E2E8F0"></div><span class="chart-label">2月</span></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:60px;background:#E2E8F0"></div><span class="chart-label">3月</span></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:84px;background:#E2E8F0"></div><span class="chart-label">4月</span></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:66px;background:#E2E8F0"></div><span class="chart-label">5月</span></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:102px;background:linear-gradient(180deg,var(--primary),var(--primary-light))"></div><span class="chart-label active">6月</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">最新公告</div>
+      <div class="announcement-item"><div class="announcement-dot"></div><span class="announcement-title">Q2季度返利政策发布，最高返点15%</span><span class="announcement-time">03-10</span></div>
+      <div class="announcement-item"><div class="announcement-dot"></div><span class="announcement-title">新产品CloudServer Pro正式上线</span><span class="announcement-time">03-08</span></div>
+      <div class="announcement-item"><div class="announcement-dot"></div><span class="announcement-title">渠道商培训直播将于周五举行</span><span class="announcement-time">03-05</span></div>
+    </div>
+  </div>
+
+  <!-- Products Page -->
+  <div id="page-products" class="page">
+    <div class="page-header">
+      <h1>产品中心</h1>
+      <svg width="22" height="22" style="color:var(--text2)"><use href="#icon-bell"/></svg>
+    </div>
+    <div class="categories">
+      <button class="cat-btn active">全部</button>
+      <button class="cat-btn">服务器</button>
+      <button class="cat-btn">存储</button>
+      <button class="cat-btn">安全</button>
+      <button class="cat-btn">网络</button>
+      <button class="cat-btn">软件</button>
+    </div>
+    <div class="products-list" id="products-list-container">
+      <div class="product-card" onclick="navigate('product-detail')">
+        <div class="product-icon">🖥️</div>
+        <div class="product-info">
+          <div class="product-tags"><span class="tag">热销</span><span class="tag">新品</span></div>
+          <h3>CloudServer Pro 企业版</h3>
+          <div class="product-price">¥15,800起</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="navigate('product-detail')">
+        <div class="product-icon">💾</div>
+        <div class="product-info">
+          <div class="product-tags"><span class="tag">旗舰</span></div>
+          <h3>DataVault 存储阵列</h3>
+          <div class="product-price">¥28,500起</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="navigate('product-detail')">
+        <div class="product-icon">🔒</div>
+        <div class="product-info">
+          <div class="product-tags"><span class="tag">推荐</span></div>
+          <h3>SecureGate 防火墙</h3>
+          <div class="product-price">¥12,000起</div>
+        </div>
+      </div>
+      <div class="product-card" onclick="navigate('product-detail')">
+        <div class="product-icon">🌐</div>
+        <div class="product-info">
+          <div class="product-tags"></div>
+          <h3>NetSwitch 核心交换机</h3>
+          <div class="product-price">¥8,600起</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail Page -->
+  <div id="page-product-detail" class="page">
+    <div class="page-header">
+      <svg class="back-btn" width="24" height="24" onclick="navigate('products')"><use href="#icon-arrow-left"/></svg>
+      <h1>产品详情</h1>
+      <div></div>
+    </div>
+    <div class="detail-banner">🖥️</div>
+    <div class="detail-body">
+      <h2>CloudServer Pro 企业版</h2>
+      <div class="detail-price">¥15,800起</div>
+      <div class="features-section">
+        <h3>产品特性</h3>
+        <div class="feature-item"><span class="check">✓</span> 高性能Intel Xeon处理器</div>
+        <div class="feature-item"><span class="check">✓</span> 支持弹性扩展，最大512GB内存</div>
+        <div class="feature-item"><span class="check">✓</span> 企业级RAID存储配置</div>
+        <div class="feature-item"><span class="check">✓</span> 7x24小时技术支持</div>
+        <div class="feature-item"><span class="check">✓</span> 三年原厂质保</div>
+      </div>
+      <div class="specs-section">
+        <h3>技术规格</h3>
+        <div class="spec-row"><span>CPU</span><span>Intel Xeon Gold 6248R</span></div>
+        <div class="spec-row"><span>内存</span><span>64GB DDR4 ECC</span></div>
+        <div class="spec-row"><span>存储</span><span>2TB SSD RAID 1</span></div>
+        <div class="spec-row"><span>网络</span><span>双千兆网口</span></div>
+        <div class="spec-row"><span>电源</span><span>冗余550W电源</span></div>
+      </div>
+    </div>
+    <div class="detail-footer">
+      <button class="chat-btn">💬 咨询</button>
+      <button class="order-btn">🛒 立即下单</button>
+    </div>
+  </div>
+
+  <!-- Leads Page -->
+  <div id="page-leads" class="page">
+    <div class="page-header">
+      <h1>商机管理</h1>
+    </div>
+    <div class="leads-tabs">
+      <button class="tab active">全部</button>
+      <button class="tab">跟进中</button>
+      <button class="tab">已成交</button>
+    </div>
+    <div id="leads-list-container">
+      <div class="lead-card">
+        <div class="lead-header">
+          <h3>加载中...</h3>
+        </div>
+      </div>
+    </div>
+    <button class="add-lead-btn" onclick="navigate('lead-add')">+ 新增商机</button>
+  </div>
+
+  <!-- Orders Page -->
+  <div id="page-orders" class="page">
+    <div class="page-header">
+      <h1>订单管理</h1>
+    </div>
+    <div class="orders-tabs">
+      <button class="tab active">全部</button>
+      <button class="tab">待发货</button>
+      <button class="tab">已发货</button>
+      <button class="tab">已完成</button>
+    </div>
+    <div class="order-card">
+      <div class="order-header">
+        <span class="order-id">ORD20240310001</span>
+        <span class="order-status" style="color:var(--warning)">待发货</span>
+      </div>
+      <div class="order-body">
+        <div class="order-icon">🖥️</div>
+        <div class="order-info">
+          <h3>CloudServer Pro 企业版</h3>
+          <p>2024-03-10</p>
+        </div>
+        <div class="order-amount">¥158,000</div>
+      </div>
+    </div>
+    <div class="order-card">
+      <div class="order-header">
+        <span class="order-id">ORD20240309002</span>
+        <span class="order-status" style="color:var(--primary)">已发货</span>
+      </div>
+      <div class="order-body">
+        <div class="order-icon">🔒</div>
+        <div class="order-info">
+          <h3>SecureGate 防火墙</h3>
+          <p>2024-03-09</p>
+        </div>
+        <div class="order-amount">¥36,000</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Page -->
+  <div id="page-profile" class="page">
+    <div class="profile-header">
+      <div class="profile-avatar">张</div>
+      <h2>张经理</h2>
+      <span class="profile-badge">核心渠道商</span>
+      <div class="profile-info">
+        <div><span>企业名称</span><strong>深圳XX科技</strong></div>
+        <div><span>授权区域</span><strong>华东区</strong></div>
+        <div><span>渠道等级</span><strong>核心</strong></div>
+      </div>
+    </div>
+    <div class="card" style="margin:16px 16px 0">
+      <div class="card-title">我的业绩</div>
+      <div class="quick-links">
+        <div class="quick-link" onclick="navigate('commission')"><svg width="22" height="22" style="color:var(--primary)"><use href="#icon-wallet"/></svg><span>佣金返利</span></div>
+        <div class="quick-link" onclick="navigate('data')"><svg width="22" height="22" style="color:var(--primary)"><use href="#icon-chart"/></svg><span>数据查看</span></div>
+        <div class="quick-link" onclick="navigate('training')"><svg width="22" height="22" style="color:var(--primary)"><use href="#icon-school"/></svg><span>培训学习</span></div>
+      </div>
+    </div>
+    <div class="menu-list">
+      <div class="menu-item"><div class="menu-icon">👤</div><div class="menu-info"><strong>个人信息</strong><span>查看和修改个人资料</span></div></div>
+      <div class="menu-item"><div class="menu-icon">🏢</div><div class="menu-info"><strong>企业信息</strong><span>查看企业资质和授权</span></div></div>
+      <div class="menu-item"><div class="menu-icon">📄</div><div class="menu-info"><strong>合同管理</strong><span>查看和签署合同</span></div></div>
+      <div class="menu-item"><div class="menu-icon">🔔</div><div class="menu-info"><strong>消息通知</strong><span>系统公告和站内消息</span></div><span style="background:var(--error);color:white;padding:2px 6px;border-radius:10px;font-size:11px">3</span></div>
+    </div>
+    <button class="logout-btn" onclick="logout()">🚪 退出登录</button>
+  </div>
+
+  <!-- Register Page -->
+  <div id="page-register" class="page">
+    <div class="page-header">
+      <svg class="back-btn" width="24" height="24" onclick="navigate('login')"><use href="#icon-arrow-left"/></svg>
+      <h1>注册</h1>
+      <span style="width:24px"></span>
+    </div>
+    <div class="card" style="margin:16px">
+      <div class="form-group">
+        <label>手机号</label>
+        <input type="tel" class="form-input" placeholder="请输入手机号" id="reg-phone">
+      </div>
+      <div class="form-group">
+        <label>验证码</label>
+        <div style="display:flex;gap:10px">
+          <input type="text" class="form-input" placeholder="请输入验证码" id="reg-code" style="flex:1">
+          <button style="padding:14px 16px;background:var(--bg);border:1px solid var(--border);border-radius:12px;font-size:13px;white-space:nowrap">获取验证码</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>设置密码</label>
+        <input type="password" class="form-input" placeholder="请设置登录密码" id="reg-password">
+      </div>
+      <button class="login-btn" onclick="handleRegister()">注册</button>
+    </div>
+  </div>
+
+  <!-- Lead Add Page -->
+  <div id="page-lead-add" class="page">
+    <div class="page-header">
+      <svg class="back-btn" width="24" height="24" onclick="navigate('leads')"><use href="#icon-arrow-left"/></svg>
+      <h1>新增商机</h1>
+      <span style="width:24px"></span>
+    </div>
+    <div class="card" style="margin:16px">
+      <div class="form-group">
+        <label>客户名称</label>
+        <input type="text" class="form-input" placeholder="请输入客户姓名" id="lead-name">
+      </div>
+      <div class="form-group">
+        <label>公司名称</label>
+        <input type="text" class="form-input" placeholder="请输入公司名称" id="lead-company">
+      </div>
+      <div class="form-group">
+        <label>联系电话</label>
+        <input type="tel" class="form-input" placeholder="请输入联系电话" id="lead-phone">
+      </div>
+      <div class="form-group">
+        <label>意向产品</label>
+        <select class="form-input" id="lead-product">
+          <option value="">请选择产品</option>
+          <option value="1">CloudServer Pro 企业版</option>
+          <option value="2">SecureGate 防火墙</option>
+          <option value="3">DataVault 存储</option>
+          <option value="4">NetOptimizer 网络优化</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>预期金额（元）</label>
+        <input type="number" class="form-input" placeholder="请输入预期金额" id="lead-amount">
+      </div>
+      <button class="login-btn" onclick="handleAddLead()">提交</button>
+    </div>
+  </div>
+
+  <!-- Training Page -->
+  <div id="page-training" class="page">
+    <div class="page-header">
+      <svg class="back-btn" width="24" height="24" onclick="navigate('profile')"><use href="#icon-arrow-left"/></svg>
+      <h1>培训学习</h1>
+      <span style="width:24px"></span>
+    </div>
+    <div class="categories" style="padding:16px">
+      <button class="cat-btn active">全部</button>
+      <button class="cat-btn">产品培训</button>
+      <button class="cat-btn">销售技巧</button>
+      <button class="cat-btn">管理课程</button>
+    </div>
+    <div id="training-list-container" style="padding:0 16px">
+      <div class="product-card">
+        <div class="product-icon" style="background:#FEF3C7">📚</div>
+        <div class="product-info">
+          <h3>产品入门指南</h3>
+          <p style="color:var(--text2);font-size:13px">产品培训 · 60分钟</p>
+          <div class="product-price" style="font-size:13px;color:var(--success)">免费</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon" style="background:#ECFDF5">💼</div>
+        <div class="product-info">
+          <h3>销售技巧实战</h3>
+          <p style="color:var(--text2);font-size:13px">销售技巧 · 45分钟</p>
+          <div class="product-price" style="font-size:13px;color:var(--success)">免费</div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-icon" style="background:#EFF6FF">👥</div>
+        <div class="product-info">
+          <h3>客户关系管理</h3>
+          <p style="color:var(--text2);font-size:13px">管理课程 · 30分钟</p>
+          <div class="product-price" style="font-size:13px;color:var(--success)">免费</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data Page -->
+  <div id="page-data" class="page">
+    <div class="page-header">
+      <svg class="back-btn" width="24" height="24" onclick="navigate('profile')"><use href="#icon-arrow-left"/></svg>
+      <h1>数据查看</h1>
+      <span style="width:24px"></span>
+    </div>
+    <div class="card" style="margin:16px">
+      <div class="card-title">业绩趋势</div>
+      <div class="chart-bars">
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:60px;background:var(--primary)"></div><span class="chart-label">1月</span></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:80px;background:var(--primary)"></div><span class="chart-label">2月</span></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:100px;background:var(--primary)"></div><span class="chart-label active">3月</span></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:70px;background:var(--text3)"></div><span class="chart-label">4月</span></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:90px;background:var(--text3)"></div><span class="chart-label">5月</span></div>
+        <div class="chart-bar-wrapper"><div class="chart-bar" style="height:110px;background:var(--text3)"></div><span class="chart-label">6月</span></div>
+      </div>
+    </div>
+    <div class="card" style="margin:16px">
+      <div class="card-title">产品销售排行</div>
+      <div style="padding:10px 0">
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+          <span>CloudServer Pro</span><strong>¥158,000</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">
+          <span>DataVault 存储</span><strong>¥56,000</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:10px 0">
+          <span>SecureGate 防火墙</span><strong>¥36,000</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Commission Page -->
+  <div id="page-commission" class="page">
+    <div class="page-header">
+      <svg class="back-btn" width="24" height="24" onclick="navigate('profile')"><use href="#icon-arrow-left"/></svg>
+      <h1>佣金返利</h1>
+      <span style="width:24px"></span>
+    </div>
+    <div class="perf-card" style="background:linear-gradient(135deg,var(--success),#059669)">
+      <div class="perf-item">
+        <span class="perf-label">累计佣金</span>
+        <span class="perf-value">¥25,000</span>
+      </div>
+      <div class="perf-divider" style="background:rgba(255,255,255,0.3)"></div>
+      <div class="perf-item">
+        <span class="perf-label">待结算</span>
+        <span class="perf-value">¥15,800</span>
+      </div>
+    </div>
+    <div class="card" style="margin:16px">
+      <div class="card-title">佣金记录</div>
+      <div style="border-bottom:1px solid var(--border);padding:14px 0">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <strong>订单佣金</strong><span style="color:var(--success)">+¥15,800</span>
+        </div>
+        <div style="font-size:12px;color:var(--text2)">2024-03-10 · 待结算</div>
+      </div>
+      <div style="border-bottom:1px solid var(--border);padding:14px 0">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <strong>订单佣金</strong><span style="color:var(--success)">+¥3,600</span>
+        </div>
+        <div style="font-size:12px;color:var(--text2)">2024-03-09 · 已结算</div>
+      </div>
+      <div style="padding:14px 0">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <strong>订单佣金</strong><span style="color:var(--success)">+¥5,600</span>
+        </div>
+        <div style="font-size:12px;color:var(--text2)">2024-03-08 · 已结算</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item active" data-page="home" onclick="navigate('home')">
+      <svg width="22" height="22"><use href="#icon-home"/></svg>
+      <span>首页</span>
+    </a>
+    <a href="#" class="nav-item" data-page="products" onclick="navigate('products')">
+      <svg width="22" height="22"><use href="#icon-package"/></svg>
+      <span>产品</span>
+    </a>
+    <a href="#" class="nav-item" data-page="leads" onclick="navigate('leads')">
+      <svg width="22" height="22"><use href="#icon-trend"/></svg>
+      <span>商机</span>
+    </a>
+    <a href="#" class="nav-item" data-page="orders" onclick="navigate('orders')">
+      <svg width="22" height="22"><use href="#icon-file"/></svg>
+      <span>订单</span>
+    </a>
+    <a href="#" class="nav-item" data-page="profile" onclick="navigate('profile')">
+      <svg width="22" height="22"><use href="#icon-user"/></svg>
+      <span>我的</span>
+    </a>
+  </nav>
+
+  <script>
+    function navigate(page) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      
+      // Show target page
+      const targetPage = document.getElementById('page-' + page);
+      if (targetPage) {
+        targetPage.classList.add('active');
+        targetPage.style.display = 'block';
+      }
+      
+      // Update nav
+      document.querySelectorAll('.nav-item').forEach(nav => {
+        nav.classList.remove('active');
+        if (nav.dataset.page === page) {
+          nav.classList.add('active');
+        }
+      });
+      
+      // Scroll to top
+      window.scrollTo(0, 0);
+    }
+    
+    // Initialize
+    document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+    document.getElementById('page-login').style.display = 'block';
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Supabase 配置
+    const SUPABASE_URL = 'https://sutfezpqpwxfzzhyforj.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InN1dGZlenBxcHd4Znp6aHlmb3JqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI4ODc2MTUsImV4cCI6MjA4ODQ2MzYxNX0.ITK0KQYtepJjpDBM3VF2cS6O394eUqo9MAGDPNge2_U';
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // 全局用户信息
+    let currentUser = null;
+
+    // 登录处理
+    async function handleLogin(event) {
+      event.preventDefault();
+      const phone = document.getElementById('login-phone').value;
+      const password = document.getElementById('login-password').value;
+      
+      if (!phone || !password) {
+        alert('请输入手机号和密码');
+        return;
+      }
+
+      try {
+        // 查找用户（使用公共users表）
+        const { data: users, error } = await supabase
+          .from('users')
+          .select('*')
+          .eq('phone', phone)
+          .limit(1);
+
+        if (error) throw error;
+
+        if (users && users.length > 0) {
+          currentUser = users[0];
+        } else {
+          // 创建新用户
+          const { data: newUser, error: createError } = await supabase
+            .from('users')
+            .insert([{ 
+              phone: phone, 
+              real_name: '渠道商',
+              level: '普通渠道商',
+              company: '待完善'
+            }])
+            .select()
+            .single();
+          
+          if (createError) throw createError;
+          currentUser = newUser;
+        }
+
+        // 更新界面
+        document.getElementById('user-name').textContent = currentUser.real_name || '渠道商';
+        document.getElementById('user-level').textContent = currentUser.level || '普通渠道商';
+        document.getElementById('user-company').textContent = currentUser.company || '待完善';
+        
+        // 加载数据
+        loadHomeData();
+        navigate('home');
+      } catch (err) {
+        console.error('登录错误:', err);
+        alert('登录失败，请重试');
+      }
+    }
+
+    // 加载首页数据
+    async function loadHomeData() {
+      if (!currentUser) return;
+
+      // 从cp_orders获取订单统计
+      const { data: orders } = await supabase
+        .from('cp_orders')
+        .select('amount, status')
+        .eq('user_id', currentUser.id);
+
+      const totalAmount = orders?.reduce((sum, o) => sum + (o.amount || 0), 0) || 0;
+      const orderCount = orders?.length || 0;
+
+      document.getElementById('total-amount').textContent = '¥ ' + totalAmount.toLocaleString();
+      document.getElementById('order-count').innerHTML = orderCount + '<span>单</span>';
+
+      // 从cp_commissions获取佣金统计
+      const { data: comms } = await supabase
+        .from('cp_commissions')
+        .select('amount, status')
+        .eq('user_id', currentUser.id);
+
+      const pending = comms?.filter(c => c.status === 'pending').reduce((s, c) => s + (c.amount || 0), 0) || 0;
+      const paid = comms?.filter(c => c.status === 'paid').reduce((s, c) => s + (c.amount || 0), 0) || 0;
+
+      document.getElementById('pending-comm').textContent = '¥' + pending.toLocaleString();
+      document.getElementById('paid-comm').textContent = '¥' + paid.toLocaleString();
+    }
+
+    // 加载产品列表
+    async function loadProducts() {
+      const { data: products, error } = await supabase
+        .from('cp_products')
+        .select('*')
+        .eq('status', 'active')
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error('加载产品失败:', error);
+        return;
+      }
+
+      const container = document.getElementById('products-list-container');
+      if (!container) return;
+
+      container.innerHTML = products.map(p => `
+        <div class="product-card" onclick="showProductDetail(${p.id})">
+          <div class="product-icon">🖥️</div>
+          <div class="product-info">
+            <h3>${p.name}</h3>
+            <p>${p.category}</p>
+            <div class="product-price">¥${(p.price || 0).toLocaleString()}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 加载产品详情
+    async function showProductDetail(id) {
+      const { data: product } = await supabase
+        .from('cp_products')
+        .select('*')
+        .eq('id', id)
+        .single();
+
+      if (!product) return;
+
+      document.getElementById('detail-name').textContent = product.name;
+      document.getElementById('detail-category').textContent = product.category || '';
+      document.getElementById('detail-price').textContent = '¥' + (product.price || 0).toLocaleString();
+      document.getElementById('detail-desc').textContent = product.description || '';
+
+      const features = product.features || [];
+      document.getElementById('detail-features').innerHTML = features.map(f => 
+        `<span class="feature-tag">${f}</span>`
+      ).join('');
+
+      navigate('product-detail');
+    }
+
+    // 加载商机列表
+    async function loadLeads() {
+      const { data: leads } = await supabase
+        .from('cp_leads')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (!leads) return;
+
+      const container = document.getElementById('leads-list-container');
+      if (!container) return;
+
+      container.innerHTML = leads.map(lead => `
+        <div class="lead-card">
+          <div class="lead-header">
+            <h3>${lead.customer_company || '未知公司'}</h3>
+            <span class="stage-badge" style="background:#EFF6FF;color:var(--primary)">${lead.stage || '意向'}</span>
+          </div>
+          <div class="lead-info">
+            <span>👤 ${lead.customer_name || '-'}</span>
+            <span>📱 ${lead.customer_phone ? lead.customer_phone.replace(/(\d{3})\d{4}(\d{4})/, '$1****$2') : '-'}</span>
+          </div>
+          <div class="lead-info">
+            <span>💰 预期金额</span>
+            <span class="lead-amount">¥${(lead.expected_amount || 0).toLocaleString()}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 加载订单列表
+    async function loadOrders() {
+      const { data: orders } = await supabase
+        .from('cp_orders')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (!orders) return;
+
+      const container = document.getElementById('orders-list-container');
+      if (!container) return;
+
+      // 获取产品信息
+      const { data: products } = await supabase.from('cp_products').select('id, name');
+      const productMap = {};
+      products?.forEach(p => productMap[p.id] = p.name);
+
+      container.innerHTML = orders.map(order => `
+        <div class="order-card">
+          <div class="order-header">
+            <span class="order-id">${order.order_no}</span>
+            <span class="order-status" style="color:${order.status === 'completed' ? 'var(--success)' : 'var(--warning)'}">
+              ${order.status === 'completed' ? '已完成' : '待付款'}
+            </span>
+          </div>
+          <div class="order-body">
+            <div class="order-icon">🖥️</div>
+            <div class="order-info">
+              <h3>${productMap[order.product_id] || '产品'}</h3>
+              <p>${new Date(order.created_at).toLocaleDateString()}</p>
+            </div>
+            <div class="order-amount">¥${(order.amount || 0).toLocaleString()}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // 退出登录
+    function logout() {
+      currentUser = null;
+      document.getElementById('login-phone').value = '';
+      document.getElementById('login-password').value = '';
+      navigate('login');
+    }
+
+    // 处理注册
+    async function handleRegister() {
+      const phone = document.getElementById('reg-phone').value;
+      const code = document.getElementById('reg-code').value;
+      const password = document.getElementById('reg-password').value;
+
+      if (!phone || !code || !password) {
+        alert('请填写完整信息');
+        return;
+      }
+
+      try {
+        const { data: users, error } = await supabase
+          .from('users')
+          .select('*')
+          .eq('phone', phone)
+          .limit(1);
+
+        if (users && users.length > 0) {
+          alert('该手机号已注册');
+          return;
+        }
+
+        const { data: newUser, error: createError } = await supabase
+          .from('users')
+          .insert([{ 
+            phone: phone, 
+            real_name: '新渠道商',
+            level: '普通渠道商',
+            company: '待完善'
+          }])
+          .select()
+          .single();
+
+        if (createError) throw createError;
+        
+        alert('注册成功，请登录');
+        navigate('login');
+      } catch (err) {
+        console.error('注册错误:', err);
+        alert('注册失败，请重试');
+      }
+    }
+
+    // 处理新增商机
+    async function handleAddLead() {
+      const name = document.getElementById('lead-name').value;
+      const company = document.getElementById('lead-company').value;
+      const phone = document.getElementById('lead-phone').value;
+      const productId = document.getElementById('lead-product').value;
+      const amount = document.getElementById('lead-amount').value;
+
+      if (!name || !company || !phone || !productId || !amount) {
+        alert('请填写完整信息');
+        return;
+      }
+
+      try {
+        const { error } = await supabase
+          .from('cp_leads')
+          .insert([{
+            user_id: currentUser?.id,
+            customer_name: name,
+            customer_company: company,
+            customer_phone: phone,
+            product_id: parseInt(productId),
+            expected_amount: parseFloat(amount),
+            status: 'pending',
+            stage: '意向'
+          }]);
+
+        if (error) throw error;
+
+        alert('商机添加成功');
+        document.getElementById('lead-name').value = '';
+        document.getElementById('lead-company').value = '';
+        document.getElementById('lead-phone').value = '';
+        document.getElementById('lead-product').value = '';
+        document.getElementById('lead-amount').value = '';
+        
+        loadLeads();
+        navigate('leads');
+      } catch (err) {
+        console.error('添加商机错误:', err);
+        alert('添加失败，请重试');
+      }
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', () => {
+      // 页面加载后初始化数据
+      loadProducts();
+      loadLeads();
+      loadOrders();
+    });
+  </script>
+</body>
+</html>

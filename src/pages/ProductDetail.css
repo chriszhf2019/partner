@@ -1,0 +1,138 @@
+.product-detail-page {
+  min-height: 100vh;
+  background: #F8FAFC;
+}
+
+.detail-header {
+  background: white;
+  padding: 50px 16px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.detail-header h1 {
+  font-size: 18px;
+}
+
+.detail-header a {
+  color: inherit;
+}
+
+.detail-banner {
+  height: 180px;
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-body {
+  padding: 20px;
+}
+
+.detail-body h2 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.detail-price {
+  font-size: 24px;
+  font-weight: bold;
+  color: #EF4444;
+  margin-bottom: 20px;
+}
+
+.features-section, .specs-section {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1px solid #E2E8F0;
+}
+
+.features-section h3, .specs-section h3 {
+  font-size: 16px;
+  margin-bottom: 14px;
+  color: #1E293B;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  color: #64748B;
+  font-size: 14px;
+}
+
+.check {
+  color: #10B981;
+  font-weight: bold;
+}
+
+.specs-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #E2E8F0;
+  font-size: 14px;
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-row span:first-child {
+  color: #64748B;
+}
+
+.spec-row span:last-child {
+  color: #1E293B;
+  font-weight: 500;
+}
+
+.detail-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 12px 16px;
+  display: flex;
+  gap: 12px;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+.chat-btn, .order-btn {
+  flex: 1;
+  padding: 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chat-btn {
+  background: white;
+  border: 1px solid #E2E8F0;
+  color: #64748B;
+}
+
+.order-btn {
+  background: #2563EB;
+  border: none;
+  color: white;
+}
